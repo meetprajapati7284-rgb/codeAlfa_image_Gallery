@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumière is a curated fine-art photography gallery showcasing Nature, Architecture, Urban, Coastal, and Minimalist imagery. Built for the CodeAlpha Frontend Development Internship." />
+  <title>Lumière — Curated Photography Gallery</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171614' stroke-width='1.8'%3E%3Crect x='3' y='3' width='18' height='18' rx='2' fill='%23faf9f6'/%3E%3Ccircle cx='9' cy='9' r='1.8' fill='%23a84f2d' stroke='none'/%3E%3Cpath d='M4.5 17.5L10 12L14 16L16.8 13.2L19.5 16' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#gallery">Skip to gallery</a>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandLink" aria-label="Lumière Gallery Home">
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="9.2" cy="9.2" r="1.8" fill="currentColor" />
+          <path d="M4.5 17.5L10 12L14 16L16.8 13.2L19.5 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-name">Lumière</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#collections" class="nav-link">Collections</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="shortcutsBtn"
+          aria-label="Keyboard shortcuts"
+          title="Keyboard shortcuts (?)"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="themeToggle"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark mode"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobileMenuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-close-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#gallery" class="mobile-nav-link">Gallery</a>
+        <a href="#collections" class="mobile-nav-link">Collections</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <button type="button" class="mobile-nav-link mobile-nav-action" id="mobileSlideshowBtn">Start Slideshow</button>
+        <button type="button" class="mobile-nav-link mobile-nav-action" id="mobileFavoritesBtn">Saved Favorites</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Editorial Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Exhibition No. 04 · 2026 Archive</p>
+          <h1 class="hero-title">Light, form, and quiet moments in frame.</h1>
+          <p class="hero-subtitle">
+            A curated photography collection exploring alpine mist, sculptural architecture, rain-lit streets, and serene coastal horizons. Filter by discipline, search the archive, or step into the full-screen lightbox.
+          </p>
+          <div class="hero-actions">
+            <a href="#gallery" class="btn btn-primary" id="exploreBtn">Explore Gallery</a>
+            <button type="button" class="btn btn-secondary" id="startSlideshowBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 4l14 8-14 8V4z" />
+              </svg>
+              Start Slideshow
+            </button>
+          </div>
+
+          <dl class="hero-meta">
+            <div class="hero-meta-item">
+              <dt>Photographs</dt>
+              <dd id="statTotalWorks">12</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Collections</dt>
+              <dd id="statTotalCategories">5</dd>
+            </div>
+            <div class="hero-meta-item">
+              <dt>Saved</dt>
+              <dd id="statSavedWorks">0</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Interactive Featured Frame -->
+        <div class="hero-showcase" aria-label="Featured photograph">
+          <figure class="featured-frame">
+            <button
+              type="button"
+              class="featured-image-btn"
+              id="featuredImageBtn"
+              aria-label="Open featured photograph in lightbox"
+            >
+              <img
+                src="images/misty-pine-ridge.jpg"
+                alt="Misty Pine Ridge at dawn"
+                id="featuredImg"
+              />
+              <span class="featured-expand-hint" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+                Inspect
+              </span>
+            </button>
+
+            <figcaption class="featured-caption">
+              <div class="featured-caption-text">
+                <span class="featured-index" id="featuredIndex">01 / 04</span>
+                <strong class="featured-title" id="featuredTitle">Misty Pine Ridge</strong>
+                <span class="featured-subtitle" id="featuredSubtitle">Nature · Julian Mercer</span>
+              </div>
+              <div class="featured-nav">
+                <button
+                  type="button"
+                  class="round-btn"
+                  id="heroPrevBtn"
+                  aria-label="Previous featured photograph"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  class="round-btn"
+                  id="heroNextBtn"
+                  aria-label="Next featured photograph"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18l6-6-6-6" />
+                  </svg>
+                </button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Gallery Section -->
+    <section class="gallery-section" id="gallery" aria-labelledby="galleryHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title" id="galleryHeading">The Collection</h2>
+            <p class="section-subtitle" id="resultCount" aria-live="polite">Showing 12 of 12 photographs</p>
+          </div>
+
+          <div class="toolbar-utilities">
+            <button
+              type="button"
+              class="utility-btn"
+              id="favoritesFilterBtn"
+              aria-pressed="false"
+              title="Show saved favorites only"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              <span>Favorites</span>
+              <span class="fav-count" id="favFilterCount">0</span>
+            </button>
+
+            <button
+              type="button"
+              class="utility-btn"
+              id="shuffleBtn"
+              title="Shuffle gallery order"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+              </svg>
+              <span>Shuffle</span>
+            </button>
+
+            <div class="view-toggle" role="group" aria-label="Grid layout">
+              <button
+                type="button"
+                class="view-btn is-active"
+                id="viewGridBtn"
+                data-view="grid"
+                aria-pressed="true"
+                title="Balanced grid view"
+                aria-label="Balanced grid view"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                  <rect x="14" y="14" width="7" height="7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="view-btn"
+                id="viewMasonryBtn"
+                data-view="masonry"
+                aria-pressed="false"
+                title="Masonry view"
+                aria-label="Masonry view"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="11" />
+                  <rect x="14" y="3" width="7" height="6" />
+                  <rect x="3" y="17" width="7" height="4" />
+                  <rect x="14" y="12" width="7" height="9" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="controls-bar">
+          <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="Filter photographs by category">
+            <!-- Populated dynamically by script.js -->
+          </div>
+
+          <div class="search-sort-group">
+            <div class="search-box">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.35-4.35" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search title, artist, or tag..."
+                aria-label="Search images by name, photographer, location, or tag"
+                autocomplete="off"
+              />
+              <kbd class="search-kbd" aria-hidden="true">/</kbd>
+              <button
+                type="button"
+                class="search-clear"
+                id="searchClearBtn"
+                aria-label="Clear search"
+                hidden
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="sort-wrap">
+              <label class="sr-only" for="sortSelect">Sort photographs</label>
+              <select id="sortSelect" class="sort-select" aria-label="Sort photographs">
+                <option value="featured">Featured</option>
+                <option value="title-asc">Title: A → Z</option>
+                <option value="title-desc">Title: Z → A</option>
+                <option value="newest">Year: Newest</option>
+              </select>
+              <svg class="sort-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="galleryGrid" data-view="grid" role="list">
+          <!-- Cards rendered dynamically by script.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="9" cy="9" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <h3>No matching photographs</h3>
+          <p id="emptyStateText">Try adjusting your search query or switching to a different category.</p>
+          <button type="button" class="btn btn-secondary" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+
+        <!-- Bottom Grid Navigation Bar -->
+        <div class="grid-footer-bar" id="gridFooterBar">
+          <p class="grid-footer-note" id="gridFooterNote">Click any frame to open the full-screen lightbox.</p>
+          <div class="grid-footer-actions">
+            <button type="button" class="btn btn-ghost" id="galleryPrevBtn" aria-label="Open previous photograph in lightbox">
+              ← Previous
+            </button>
+            <button type="button" class="btn btn-ghost" id="galleryNextBtn" aria-label="Open next photograph in lightbox">
+              Next →
+            </button>
+            <button type="button" class="btn btn-secondary" id="openFirstBtn">
+              Open Lightbox
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated Collections Strip -->
+    <section class="collections-section" id="collections" aria-labelledby="collectionsHeading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Browse by Discipline</p>
+            <h2 class="section-title" id="collectionsHeading">Curated Collections</h2>
+          </div>
+          <button type="button" class="btn btn-ghost" id="viewAllCollectionsBtn">View All Works →</button>
+        </div>
+
+        <div class="collections-grid" id="collectionsGrid">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Internship Note -->
+    <section class="about-section" id="about" aria-labelledby="aboutHeading">
+      <div class="container about-grid">
+        <div class="about-lead">
+          <p class="eyebrow">About This Project</p>
+          <h2 class="section-title" id="aboutHeading">Crafted for quiet observation &amp; effortless browsing.</h2>
+        </div>
+        <div class="about-body">
+          <p>
+            Lumière is a responsive, zero-dependency photography gallery built with semantic HTML5, modern CSS3, and vanilla JavaScript for the <strong>CodeAlpha Frontend Development Internship</strong>.
+          </p>
+          <p>
+            Every interaction is engineered for speed and clarity—instant category filtering, live search by name or tag, switchable grid and masonry layouts, persistent favorites, and a keyboard- and touch-ready lightbox with zoom, slideshow playback, and downloadable frames.
+          </p>
+          <ul class="feature-list">
+            <li>Responsive Grid &amp; Masonry Views</li>
+            <li>Interactive Lightbox &amp; Zoom</li>
+            <li>Keyboard &amp; Touch Navigation</li>
+            <li>Saved Favorites &amp; Theme Memory</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Lumière</span>
+        <p class="footer-copy">Curated photography archive · Built for the CodeAlpha Frontend Development Internship.</p>
+      </div>
+
+      <div class="footer-links" id="footerCategoryLinks">
+        <!-- Category buttons injected by script.js -->
+      </div>
+
+      <div class="footer-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="footerShortcutsBtn">Shortcuts</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="backToTopBtn">Back to Top ↑</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Image lightbox viewer"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+
+    <div class="lightbox-shell">
+      <!-- Top Bar -->
+      <div class="lightbox-topbar">
+        <div class="lightbox-counter-group">
+          <span class="lightbox-counter" id="lightboxCounter">1 / 12</span>
+          <span class="lightbox-title-mini" id="lightboxTitleMini">Misty Pine Ridge</span>
+        </div>
+
+        <div class="lightbox-tools">
+          <button type="button" class="lb-icon-btn" id="lbSlideshowBtn" aria-label="Play slideshow" title="Slideshow (Space)">
+            <svg class="icon-play" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 4l14 8-14 8V4z" />
+            </svg>
+            <svg class="icon-pause" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+          </button>
+
+          <button type="button" class="lb-icon-btn" id="lbZoomBtn" aria-label="Toggle zoom" title="Zoom (Z)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
+            </svg>
+          </button>
+
+          <button type="button" class="lb-icon-btn" id="lbFavoriteBtn" aria-label="Save to favorites" aria-pressed="false" title="Favorite (F)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </button>
+
+          <a class="lb-icon-btn" id="lbDownloadBtn" href="#" download aria-label="Download photograph" title="Download">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            </svg>
+          </a>
+
+          <button type="button" class="lb-icon-btn" id="lbShareBtn" aria-label="Copy link to image" title="Share link">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </button>
+
+          <button type="button" class="lb-icon-btn" id="lbInfoBtn" aria-label="Toggle image details" aria-expanded="false" title="Details (I)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 16v-4M12 8h.01" />
+            </svg>
+          </button>
+
+          <span class="lb-divider" aria-hidden="true"></span>
+
+          <button type="button" class="lb-icon-btn lb-close-btn" id="lbCloseBtn" aria-label="Close lightbox" title="Close (Esc)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Slideshow Progress Bar -->
+      <div class="lightbox-progress" aria-hidden="true">
+        <div class="lightbox-progress-bar" id="lbProgressBar"></div>
+      </div>
+
+      <!-- Main Stage + Optional Info Drawer -->
+      <div class="lightbox-body">
+        <div class="lightbox-stage" id="lightboxStage">
+          <button type="button" class="lb-nav-btn lb-prev" id="lbPrevBtn" aria-label="Previous image">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <figure class="lb-figure" id="lbFigure">
+            <div class="lb-img-wrap" id="lbImgWrap">
+              <img id="lbImage" alt="" />
+              <div class="lb-loader" id="lbLoader" role="status" aria-live="polite" hidden>
+                <span class="lb-spinner" aria-hidden="true"></span>
+                <span class="sr-only">Loading photograph…</span>
+              </div>
+            </div>
+            <figcaption class="lb-caption">
+              <span class="lb-cat" id="lbCategory">Nature</span>
+              <span class="lb-dot" aria-hidden="true">·</span>
+              <span class="lb-artist" id="lbArtist">Julian Mercer</span>
+              <span class="lb-dot" aria-hidden="true">·</span>
+              <span class="lb-location" id="lbLocation">Dolomites, Italy</span>
+            </figcaption>
+          </figure>
+
+          <button type="button" class="lb-nav-btn lb-next" id="lbNextBtn" aria-label="Next image">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <aside class="lb-info-panel" id="lbInfoPanel" aria-label="Photograph details" hidden>
+          <div class="lb-info-head">
+            <span class="eyebrow" id="lbInfoCategory">Nature</span>
+            <h3 id="lbInfoTitle">Misty Pine Ridge</h3>
+          </div>
+          <p class="lb-info-desc" id="lbInfoDesc"></p>
+
+          <dl class="lb-exif-list">
+            <div>
+              <dt>Photographer</dt>
+              <dd id="lbInfoArtist">—</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd id="lbInfoLocation">—</dd>
+            </div>
+            <div>
+              <dt>Year</dt>
+              <dd id="lbInfoYear">—</dd>
+            </div>
+            <div>
+              <dt>Camera</dt>
+              <dd id="lbInfoCamera">—</dd>
+            </div>
+            <div>
+              <dt>Exposure</dt>
+              <dd id="lbInfoSettings">—</dd>
+            </div>
+          </dl>
+
+          <div class="lb-tags-section">
+            <span class="lb-tags-label">Tags</span>
+            <div class="lb-tags" id="lbInfoTags"></div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Thumbnail Filmstrip -->
+      <div class="lightbox-thumbs" id="lbThumbs" aria-label="Navigate gallery thumbnails"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" hidden>
+    <div class="modal-backdrop" id="shortcutsBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="shortcutsTitle">Keyboard Shortcuts</h3>
+        <button type="button" class="icon-btn" id="closeShortcutsBtn" aria-label="Close keyboard shortcuts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <dl class="shortcut-list">
+        <div><dt>Focus search</dt><dd><kbd>/</kbd></dd></div>
+        <div><dt>Open shortcuts</dt><dd><kbd>?</kbd></dd></div>
+        <div><dt>Previous / Next image</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+        <div><dt>Close lightbox / modal</dt><dd><kbd>Esc</kbd></dd></div>
+        <div><dt>Play / Pause slideshow</dt><dd><kbd>Space</kbd></dd></div>
+        <div><dt>Toggle zoom</dt><dd><kbd>Z</kbd></dd></div>
+        <div><dt>Save favorite</dt><dd><kbd>F</kbd></dd></div>
+        <div><dt>Toggle details panel</dt><dd><kbd>I</kbd></dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
